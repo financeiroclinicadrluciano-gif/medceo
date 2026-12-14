@@ -13,10 +13,9 @@
 
   var ENDPOINT =
     window.MC_DIAG_ENDPOINT ||
-    "https://script.google.com/macros/s/AKfycbwYdsPM6RGZ-9hP3stjWN-SDyf4ej7fqFgCGl_FRN8Z307Q9-quP1Jq0WNGlvhNaIn72Q/exec";
-  /* Web App do apps-script-painel.gs, publicado em 2026-09-03 e verificado
-     com POST real: a linha chega na aba PAINEL da planilha
-     1VlUUl-BfG5HaVbkKCanHIxp2OB95R2IPEFeWnXOwxCw.
+    "https://script.google.com/macros/s/AKfycbzx0prf3qlGrbM2WSvhPl5AABN_HS1Mj_hB8t0ynePHNv2JfDhJzLf4FpciT2gMolRw/exec";
+  /* Web App do apps-script-painel.gs, republicado em 2026-12-14 na planilha
+     recriada (a anterior foi excluida em 11/2026) e verificado com POST real.
      Se a implantação for republicada, a URL /exec muda e esta linha também.
      Enquanto a URL não responder, a resposta fica na fila do localStorage
      e sai sozinha na próxima visita, sem se perder. */
