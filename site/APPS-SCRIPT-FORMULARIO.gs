@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc  o script só enxerga a planilha em que está preso */
 /**
  * MedCEO — recebedor do formulário de qualificação.
  *

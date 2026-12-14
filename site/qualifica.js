@@ -46,7 +46,7 @@
      local. Preencher depois de publicar o script como aplicativo da web. */
   var ENDPOINT =
     window.MC_FORM_ENDPOINT ||
-    "https://script.google.com/macros/s/AKfycbzDRR-ZonKXZyDvWwiglT0c8EFkTFoaD1ZfAW6CLrAB5ySAt_wl5jpn2WzF-OGLotQy/exec";
+    "https://script.google.com/macros/s/AKfycbzT7NWD56bWVc5pPHFDKZCuddXH0aoMM1gO8U2qSkVmGtKz7P9M9SX3qlL1nY8mHTs/exec";
 
   var CHAVE_LEAD = "medceo:lead";
   var CHAVE_FILA = "medceo:fila";
