@@ -35,6 +35,21 @@ const REDIRECIONAMENTOS = new Map([
 // para o link da semana passada nunca ficar preso no botão do WhatsApp.
 // 25/11 15h25: aula 10 "Nome e Proposta de Valor" ao vivo hoje (quarta) às 20h (x_57a2_cAyY); fixa até 0h de 26/11,
 // porque a transmissão de teste não listada das 17h pode tomar o /live do canal.
+// 19/12/2026: lives de terca agendadas de uma vez. Com varias transmissoes marcadas, o /live do canal pode
+// devolver a errada (aconteceu em 27/10), entao cada data tem o seu id. O link vira para a live seguinte
+// a 0h de Brasilia do dia depois da live (03:00Z). Sem id, ou depois da ultima, volta a `liveDoDia`.
+const AGENDA_LIVES = [
+  { data: "2026-12-22", id: "zMnj3C5tUs0" },
+  { data: "2026-12-29", id: "1c-SpGHIaAg" },
+  { data: "2027-01-05", id: "gdVzPx76O3I" },
+  { data: "2027-01-12", id: "J7mit8AEhhg" },
+  { data: "2027-01-19", id: "q8R8laY4Q94" },
+];
+function liveDaAgenda() {
+  const proxima = AGENDA_LIVES.find((l) => Date.now() < Date.parse(`${l.data}T03:00:00Z`) + 86400e3);
+  return proxima && proxima.id ? `https://www.youtube.com/watch?v=${proxima.id}` : null;
+}
+
 const TEMPORARIOS = new Map([["/assistir", { url: "https://www.youtube.com/watch?v=jEG_LjkkhRU", ate: "2026-12-09T03:00:00Z" }]]);
 const temporarioValido = (c) => { const t = TEMPORARIOS.get(c); return t && Date.now() < Date.parse(t.ate) ? t.url : null; };
 
@@ -73,7 +88,7 @@ export default {
       return Response.redirect(new URL(destino, url.origin).toString(), 301);
     }
 
-    const temporario = temporarioValido(caminho) || (caminho === "/assistir" ? await liveDoDia() : null);
+    const temporario = temporarioValido(caminho) || (caminho === "/assistir" ? liveDaAgenda() || await liveDoDia() : null);
     if (temporario) {
       return new Response(null, {
         status: 302,
